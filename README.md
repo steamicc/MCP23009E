@@ -255,11 +255,13 @@ The library includes several examples:
 - **BasicUsage** - Read D-PAD buttons and print states
 - **LED_ActiveLow** - Control LEDs in active-low configuration with effects
 - **ErrorHandling** - Demonstrates I2C error detection and handling
+- **I2CScanner** - Scan the I2C bus to check that the MCP23009E responds
 
 ### Interrupt Examples
 - **InterruptBasic** - Simple interrupt handling with one button (FALLING/RISING)
 - **InterruptMultipleButtons** - Handle interrupts from multiple buttons (CHANGE mode)
 - **InterruptWithPin** - Use Pin API with interrupts and LED control
+- **InterruptDebug** - Diagnose interrupt issues: read the interrupt registers and monitor the INT pin
 
 ## Hardware Considerations
 
@@ -285,7 +287,7 @@ The MCP23009E has built-in 100kΩ pull-up resistors that can be enabled per pin.
 
 ## License
 
-This library is released under the MIT License. See LICENSE file for details.
+This library is released under the GNU General Public License v3.0 (GPL-3.0). See LICENSE file for details.
 
 ## Credits
 
