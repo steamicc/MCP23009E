@@ -1,5 +1,12 @@
 # MCP23009E Arduino Library
 
+> [!IMPORTANT]
+> **This library is no longer developed.** v1.0.2 is its last release, and this repository will be archived (read-only).
+>
+> - v1.0.2 stays installable from the Arduino Library Manager (search for `MCP23009E`).
+> - Development continues in [steamicc/arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib), which follows the STeaMi board. Its MCP23009E driver, `SteamiMCP23009E`, lives in [`lib/mcp23009e`](https://github.com/steamicc/arduino-steami-lib/tree/main/lib/mcp23009e).
+> - Please open new issues and pull requests there.
+
 Complete Arduino library for controlling the MCP23009E I/O Expander with GPIO configuration, interrupts, and Pin-compatible API.
 
 ## Features
@@ -37,7 +44,8 @@ MCP23009E mcp(Wire, MCP23009_I2C_ADDR);
 
 void setup() {
     Serial.begin(115200);
-    mcp.begin();  // Initialize I2C and MCP23009E
+    Wire.begin();  // Initialize I2C (mcp.begin() does not do it)
+    mcp.begin();   // Initialize the MCP23009E
 
     // Configure a GPIO as input with pull-up
     mcp.setup(7, MCP23009_DIR_INPUT, MCP23009_PULLUP);
@@ -136,6 +144,7 @@ MCP23009E mcp(Wire, MCP23009_I2C_ADDR);
 
 void setup() {
     Serial.begin(115200);
+    Wire.begin();
     mcp.begin();
 
     // Check if device is connected
@@ -246,11 +255,13 @@ The library includes several examples:
 - **BasicUsage** - Read D-PAD buttons and print states
 - **LED_ActiveLow** - Control LEDs in active-low configuration with effects
 - **ErrorHandling** - Demonstrates I2C error detection and handling
+- **I2CScanner** - Scan the I2C bus to check that the MCP23009E responds
 
 ### Interrupt Examples
 - **InterruptBasic** - Simple interrupt handling with one button (FALLING/RISING)
 - **InterruptMultipleButtons** - Handle interrupts from multiple buttons (CHANGE mode)
 - **InterruptWithPin** - Use Pin API with interrupts and LED control
+- **InterruptDebug** - Diagnose interrupt issues: read the interrupt registers and monitor the INT pin
 
 ## Hardware Considerations
 
@@ -276,7 +287,7 @@ The MCP23009E has built-in 100kΩ pull-up resistors that can be enabled per pin.
 
 ## License
 
-This library is released under the MIT License. See LICENSE file for details.
+This library is released under the GNU General Public License v3.0 (GPL-3.0). See LICENSE file for details.
 
 ## Credits
 
