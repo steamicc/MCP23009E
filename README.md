@@ -44,7 +44,8 @@ MCP23009E mcp(Wire, MCP23009_I2C_ADDR);
 
 void setup() {
     Serial.begin(115200);
-    mcp.begin();  // Initialize I2C and MCP23009E
+    Wire.begin();  // Initialize I2C (mcp.begin() does not do it)
+    mcp.begin();   // Initialize the MCP23009E
 
     // Configure a GPIO as input with pull-up
     mcp.setup(7, MCP23009_DIR_INPUT, MCP23009_PULLUP);
@@ -143,6 +144,7 @@ MCP23009E mcp(Wire, MCP23009_I2C_ADDR);
 
 void setup() {
     Serial.begin(115200);
+    Wire.begin();
     mcp.begin();
 
     // Check if device is connected
