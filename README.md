@@ -1,5 +1,12 @@
 # MCP23009E Arduino Library
 
+> [!IMPORTANT]
+> **This library is no longer developed.** v1.0.2 is its last release, and this repository will be archived (read-only).
+>
+> - v1.0.2 stays installable from the Arduino Library Manager (search for `MCP23009E`).
+> - Development continues in [steamicc/arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib), which follows the STeaMi board. Its MCP23009E driver, `SteamiMCP23009E`, lives in [`lib/mcp23009e`](https://github.com/steamicc/arduino-steami-lib/tree/main/lib/mcp23009e).
+> - Please open new issues and pull requests there.
+
 Complete Arduino library for controlling the MCP23009E I/O Expander with GPIO configuration, interrupts, and Pin-compatible API.
 
 ## Features
